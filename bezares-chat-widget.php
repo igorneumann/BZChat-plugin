@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Bezares Chat Widget
  * Description: Muestra el icono de chat de chat.bezares.com y cuenta las visitas en analytics.bezares.com (sin cookies; compatible con Complianz). No guarda nada en la base de datos salvo sus ajustes.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: Bezares
  * Requires PHP: 7.0
  */
@@ -13,6 +13,7 @@ if (!defined('ABSPATH')) {
 
 const BZCW_DEFAULT_SERVER = 'https://chat.bezares.com';
 const BZCW_DEFAULT_ANALYTICS = 'https://analytics.bezares.com';
+const BZCW_VERSION = '1.2.1';
 
 /**
  * Dominios a los que el plugin puede conectarse. Por defecto solo chat.bezares.com y analytics.bezares.com.
@@ -107,10 +108,10 @@ add_action('wp_head', function () {
     }
     $src = untrailingslashit($o['stats']) . '/visitas.js';
     if ($o['consent'] === 'always' || !bzcw_complianz()) {
-        printf('<script src="%s" defer data-bzcw="analytics"></script>' . "\n", esc_url($src));
+        printf('<script src="%s" defer data-bzcw="analytics" data-v="%s"></script>' . "\n", esc_url($src), esc_attr(BZCW_VERSION));
         return;
     }
-    echo '<script data-bzcw="analytics-consent">' . bzcw_consent_loader($src) . "</script>\n";
+    echo '<script data-bzcw="analytics-consent" data-v="' . esc_attr(BZCW_VERSION) . '">' . bzcw_consent_loader($src) . "</script>\n";
 }, 5);
 
 /** El cargador que espera al consentimiento de estadísticas de Complianz. $src: la URL ya validada (va codificada en JSON). */

@@ -25,6 +25,8 @@ El código de las visitas (`visitas.js`) no usa cookies ni guarda nada en el nav
 
 En el asistente de Complianz, añade un servicio de estadísticas llamado «Bezares Analytics», sin cookies, para que salga en la política de cookies.
 
+La etiqueta lleva la versión del plugin (`data-v`), que muestra **Instalar → Comprobar la instalación** en Bezares Analytics.
+
 Para no contar en alguna página: `add_filter('bzcw_count_visit', '__return_false');`. Otro servidor de analítica (pruebas): `define('BZCW_ANALYTICS_HOSTS', 'analytics.bezares.com,analytics-pruebas.bezares.com');` en `wp-config.php`.
 
 Mensajes, horario, WhatsApp, usuarios y estadísticas se configuran en `https://chat.bezares.com/admin`.
